@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunbiz Daily Filings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #10243E;
+    --navy-light: #1B3A5C;
+    --cream: #F6F2E9;
+    --gold: #B8933E;
+    --gold-light: #D8BD7E;
+    --slate: #3C4A5A;
+    --slate-light: #7A8A9A;
+    --rust: #A33B2E;
+    --green: #2F6B4F;
+    --line: #E2DACB;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--slate);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .fl-watermark {
+    position: fixed;
+    right: -6vw;
+    bottom: -8vh;
+    width: 46vw;
+    max-width: 620px;
+    opacity: 0.06;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  header {
+    width: 100%;
+    background: var(--navy);
+    padding: 2.6rem 1.5rem 2.2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  header .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    color: var(--cream);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  header p {
+    color: #C9D3DD;
+    font-size: 0.95rem;
+    margin: 0.6rem 0 0;
+  }
+
+  main {
+    width: 100%;
+    max-width: 560px;
+    padding: 2.4rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2.2rem;
+    box-shadow: 0 1px 3px rgba(16,36,62,0.06), 0 12px 32px -18px rgba(16,36,62,0.25);
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hint {
+    font-size: 0.8rem;
+    color: var(--slate-light);
+    margin: -0.2rem 0 0.9rem;
+  }
+
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--slate);
+    margin-bottom: 1.4rem;
+    background: #FDFCFA;
+    transition: border-color 0.15s ease;
+  }
+
+  input[type="text"]:focus, input[type="date"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #fff;
+  }
+
+  button {
+    width: 100%;
+    background: var(--navy);
+    color: var(--cream);
+    border: none;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.01em;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  button:hover { background: var(--navy-light); }
+  button:active { background: var(--gold); color: var(--navy); }
+
+  .status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--slate-light);
+    text-align: center;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .status.showing { display: block; }
+
+  .banner {
+    border-radius: 3px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .banner.error {
+    background: #FBEEEC;
+    border: 1px solid #E8C3BC;
+    color: var(--rust);
+  }
+
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 1.6rem 1.5rem 2.4rem;
+    font-size: 0.78rem;
+    color: var(--slate-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a { color: var(--navy); }
+
+  .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 1.6rem 0 1.5rem;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--slate-light);
+    margin-top: 0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<svg class="fl-watermark" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#10243E" d="M120 10 L210 10 C220 40 225 70 235 95 C250 130 275 150 300 175 C325 200 335 225 320 250 C305 270 340 285 360 305 C375 320 370 340 350 345 C330 350 320 335 305 320 C295 335 300 355 285 365 C270 372 260 355 255 340 C240 350 235 370 215 375 C200 378 195 360 200 345 C180 355 165 375 145 372 C130 370 130 350 140 335 C120 340 100 335 95 315 C90 300 105 290 120 280 C100 270 85 250 90 225 C95 205 115 195 135 190 C115 175 100 150 105 125 C110 100 130 85 155 80 C140 60 130 35 120 10 Z"/>
+</svg>
+
+<header>
+  <div class="eyebrow">Florida Division of Corporations &middot; Public Records</div>
+  <h1>Sunbiz Daily Filings</h1>
+  <p>New business filings, filtered to the cities you care about.</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="banner error" id="errorBanner" style="display: {% if error %}block{% else %}none{% endif %};">{{ error or '' }}</div>
+
+    <form action="/run" method="post" id="filingsForm">
+      {% if access_required %}
+      <label for="access_code">Access code</label>
+      <input type="text" id="access_code" name="access_code" placeholder="Enter access code" required>
+      <div class="hint">This deployment is protected. Ask whoever set it up for the code.</div>
+      {% endif %}
+
+      <label for="cities">Cities</label>
+      <input type="text" id="cities" name="cities" placeholder="Miami, Orlando, Tampa"
+             value="{{ cities or '' }}" required>
+      <div class="hint">Comma-separated. Match Sunbiz's spelling (e.g. &ldquo;Fort Lauderdale&rdquo;, not &ldquo;Ft Lauderdale&rdquo;).</div>
+
+      <label for="date">Filing date <span style="font-weight:400; color:var(--slate-light);">(optional)</span></label>
+      <input type="date" id="date" name="date">
+      <div class="hint">Leave blank for the most recent business day.</div>
+
+      <button type="submit" id="submitBtn">Get filings</button>
+      <div class="status" id="statusMsg">Connecting to Sunbiz and downloading today's file&hellip;</div>
+    </form>
+
+    <div class="divider"></div>
+    <div class="meta-row">
+      <span>SOURCE: SFTP.FLORIDADOS.GOV</span>
+      <span>FORMAT: .XLSX</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Pulls directly from Florida DOS's public daily corporate data feed.<br>
+  Not affiliated with the State of Florida.
+</footer>
+
+<script>
+  const form = document.getElementById('filingsForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  const errorBanner = document.getElementById('errorBanner');
+
+  function showError(message) {
+    errorBanner.textContent = message;
+    errorBanner.style.display = 'block';
+  }
+
+  function clearError() {
+    errorBanner.style.display = 'none';
+    errorBanner.textContent = '';
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearError();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Working…';
+    statusMsg.classList.add('showing');
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('/run', { method: 'POST', body: formData });
+      const contentType = response.headers.get('Content-Type') || '';
+
+      if (contentType.includes('spreadsheetml')) {
+        // Success -- pull the filename Flask set, then trigger the download.
+        const disposition = response.headers.get('Content-Disposition') || '';
+        const match = disposition.match(/filename="?([^"]+)"?/);
+        const filename = match ? match[1] : 'sunbiz_filtered.xlsx';
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } else {
+        // Error or no-match message -- server sends JSON in these cases.
+        const data = await response.json();
+        showError(data.error || 'Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      showError('Could not reach the server. Check your connection and try again.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Get filings';
+      statusMsg.classList.remove('showing');
+    }
+  });
+</script>
+
+</body>
+</html>
